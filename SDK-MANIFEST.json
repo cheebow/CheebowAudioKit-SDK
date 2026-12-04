@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "name": "CheebowAudioKit-SDK",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "source": {
     "repository": "CheebowAudioKit (development repository, private)",
-    "commit": "d7193f01bea9fc9e7c390c7f7d7eaec126773ab1"
+    "commit": "aaa6b31d8babec65de94bd54d52de03bfdd80f39"
   },
   "files": [
     {
       "path": "CMakeLists.txt",
       "size": 1520,
-      "sha256": "3c94705e483be316ce13c977ae877cfe3f59cbed7f7d91dbd0e72e6a51514a00",
+      "sha256": "499859281977bdc27767d982d0a530e5fa36b5d236cb1d807917125d9f543bba",
       "mode": "100644"
     },
     {
@@ -21,8 +21,8 @@
     },
     {
       "path": "README.md",
-      "size": 1840,
-      "sha256": "b9068f3824a05a040dc4e4761f88ca9ceac09c9698f81ebc2f0825066ffda83a",
+      "size": 2063,
+      "sha256": "668c68e35a5c224df8f8955a9d8cc563ad37ae71c3774578cac553398e94ca0d",
       "mode": "100644"
     },
     {
@@ -39,8 +39,8 @@
     },
     {
       "path": "core/CMakeLists.txt",
-      "size": 1174,
-      "sha256": "4ed7bdcaf5b57600d4cd367e2ea0ecf0465814ac390ec49fdd7963736a0097f3",
+      "size": 1459,
+      "sha256": "f914e95c29370eea38474e5846d1a63786eaa9f2e08b86293eb9254e1271b57e",
       "mode": "100644"
     },
     {
@@ -56,9 +56,21 @@
       "mode": "100644"
     },
     {
+      "path": "core/include/cheebow/audio/ParameterDescriptor.h",
+      "size": 5366,
+      "sha256": "beeff999c92711e0a872b22ed117abf3ac9f5f60f56dc6aa83b2d576b90856ad",
+      "mode": "100644"
+    },
+    {
       "path": "core/include/cheebow/audio/SafeFile.h",
       "size": 13539,
       "sha256": "8d820e2c59ec21d7eb2a425c9108da164995eae0343b0ecee48767d3c559adbe",
+      "mode": "100644"
+    },
+    {
+      "path": "core/include/cheebow/audio/StateValidation.h",
+      "size": 1993,
+      "sha256": "714e542b78c980ba3ae3dbc7c523db5ae6652254fdb9f0bca47168bc0e137919",
       "mode": "100644"
     },
     {
@@ -68,9 +80,21 @@
       "mode": "100644"
     },
     {
+      "path": "core/src/ParameterDescriptor.cpp",
+      "size": 4773,
+      "sha256": "94857c78f38bfe49b6c20d4dac3eb6aac93f39508d551221b83eb71f65d7e290",
+      "mode": "100644"
+    },
+    {
       "path": "core/src/SafeFile.cpp",
       "size": 32144,
       "sha256": "ef31696894957fb7304ea7413da09d05f1e3ff879ff8c6fc5340f0db9b0e6558",
+      "mode": "100644"
+    },
+    {
+      "path": "core/src/StateValidation.cpp",
+      "size": 2635,
+      "sha256": "4ff1b8181a494f94a1ba8e171afbb033f0eb66f7b785cc57e393b2c3ce279891",
       "mode": "100644"
     },
     {

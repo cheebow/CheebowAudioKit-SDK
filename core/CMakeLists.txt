@@ -2,9 +2,13 @@
 # CheebowAudioKit::core — the JUCE-independent product code (standard C++20 and POSIX). Namespace cheebow::audio.
 #   SafeFile / FolderLock  saving without damaging an existing file, FileStamp comparison, folder locks (POSIX)
 #   JsonSafety             jsonHasUnsafeNumber: numbers that would overflow JUCE's JSON parser, found before parsing
+#   ParameterDescriptor    parameter descriptors: normalised <-> physical values, steps, ranges (as juce::NormalisableRange)
+#   StateValidation        accepting a saved state's (id, value) entries against a descriptor table
 add_library(cheebow_core STATIC
     src/SafeFile.cpp
-    src/JsonSafety.cpp)
+    src/JsonSafety.cpp
+    src/ParameterDescriptor.cpp
+    src/StateValidation.cpp)
 add_library(CheebowAudioKit::core ALIAS cheebow_core)
 target_include_directories(cheebow_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_compile_features(cheebow_core PUBLIC cxx_std_20)
