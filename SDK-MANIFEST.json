@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "name": "CheebowAudioKit-SDK",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "source": {
     "repository": "CheebowAudioKit (development repository, private)",
-    "commit": "5dd41586c0dc7aeaf61fcb65122d3a74d4604349"
+    "commit": "d7193f01bea9fc9e7c390c7f7d7eaec126773ab1"
   },
   "files": [
     {
       "path": "CMakeLists.txt",
       "size": 1520,
-      "sha256": "b0d6ffa577d0d9987b51a1d1323d0ca2881a59f1b72abdff135cdd64c4460639",
+      "sha256": "3c94705e483be316ce13c977ae877cfe3f59cbed7f7d91dbd0e72e6a51514a00",
       "mode": "100644"
     },
     {
@@ -21,8 +21,8 @@
     },
     {
       "path": "README.md",
-      "size": 1658,
-      "sha256": "a8e0600a86b4b47d0eda1ea938ee86ceba98958300cae3faae6ea7a893ea63c0",
+      "size": 1840,
+      "sha256": "b9068f3824a05a040dc4e4761f88ca9ceac09c9698f81ebc2f0825066ffda83a",
       "mode": "100644"
     },
     {
@@ -39,8 +39,8 @@
     },
     {
       "path": "core/CMakeLists.txt",
-      "size": 1034,
-      "sha256": "b0baef5052513f4d2400927ca64635673003b6e8099cdcc85e3f1bd97cb6104a",
+      "size": 1174,
+      "sha256": "4ed7bdcaf5b57600d4cd367e2ea0ecf0465814ac390ec49fdd7963736a0097f3",
       "mode": "100644"
     },
     {
@@ -50,15 +50,27 @@
       "mode": "100644"
     },
     {
+      "path": "core/include/cheebow/audio/JsonSafety.h",
+      "size": 3712,
+      "sha256": "07dcce9e6ddfcc128c2ec9e323e4034559d3312aa2cc6cd8ef740f399a300df4",
+      "mode": "100644"
+    },
+    {
       "path": "core/include/cheebow/audio/SafeFile.h",
       "size": 13539,
       "sha256": "8d820e2c59ec21d7eb2a425c9108da164995eae0343b0ecee48767d3c559adbe",
       "mode": "100644"
     },
     {
+      "path": "core/src/JsonSafety.cpp",
+      "size": 2795,
+      "sha256": "ede2976476641e981f26643bde50e1b4984417fad172e89ab799a95cccf254df",
+      "mode": "100644"
+    },
+    {
       "path": "core/src/SafeFile.cpp",
-      "size": 31786,
-      "sha256": "1811564ffcfb52cb7c345a2916bc2d052306ef8ef88efbdc9620636fb67ea8b2",
+      "size": 32144,
+      "sha256": "ef31696894957fb7304ea7413da09d05f1e3ff879ff8c6fc5340f0db9b0e6558",
       "mode": "100644"
     },
     {

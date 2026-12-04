@@ -451,9 +451,18 @@ Result SafeFileWriter::finish()
         case Stage::sync:
         case Stage::close:
             return make (Status::ioError, failedStage, failedError, "the file could not be written to the disk (is the disk full?): " + target);
-        default:
-            return make (Status::ioError, failedStage, failedError, "the file could not be written (is the disk full?): " + target);
+        // 列挙を全部書く (default を使わない): 製品が -Wswitch-enum でコンパイルしても警告が出ないように
+        case Stage::none:
+        case Stage::write:
+        case Stage::publish:
+        case Stage::check:
+        case Stage::lock:
+        case Stage::remove:
+        case Stage::lockFolder:
+        case Stage::lockFile:
+            break;
     }
+    return make (Status::ioError, failedStage, failedError, "the file could not be written (is the disk full?): " + target);
 }
 
 Result SafeFileWriter::notReady() const

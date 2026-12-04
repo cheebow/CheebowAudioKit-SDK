@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # CheebowAudioKit::core — the JUCE-independent product code (standard C++20 and POSIX). Namespace cheebow::audio.
 #   SafeFile / FolderLock  saving without damaging an existing file, FileStamp comparison, folder locks (POSIX)
+#   JsonSafety             jsonHasUnsafeNumber: numbers that would overflow JUCE's JSON parser, found before parsing
 add_library(cheebow_core STATIC
-    src/SafeFile.cpp)
+    src/SafeFile.cpp
+    src/JsonSafety.cpp)
 add_library(CheebowAudioKit::core ALIAS cheebow_core)
 target_include_directories(cheebow_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_compile_features(cheebow_core PUBLIC cxx_std_20)

@@ -8,7 +8,9 @@ products are built from. It is here so that anyone can build those products from
   here is an export of one commit of it, recorded in `SDK-MANIFEST.json` (`source.commit`), together
   with the SHA-256 of every file. Changes are not made or accepted here.
 - It contains only what published products need. At present that is the JUCE-independent Core:
-  safe file saving (`SafeFileWriter`, `FileStamp`) and folder locks (`FolderLock`), POSIX (macOS).
+  safe file saving (`SafeFileWriter`, `FileStamp`) and folder locks (`FolderLock`), POSIX (macOS),
+  and the check for JSON numbers that JUCE's JSON parser cannot read without overflowing
+  (`jsonHasUnsafeNumber`, `cheebow/audio/JsonSafety.h`; call it before `juce::JSON::parse`).
 
 ## Use
 
