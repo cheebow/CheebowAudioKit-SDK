@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "name": "CheebowAudioKit-SDK",
+  "version": "0.1.0",
+  "source": {
+    "repository": "CheebowAudioKit (development repository, private)",
+    "commit": "5dd41586c0dc7aeaf61fcb65122d3a74d4604349"
+  },
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "size": 1520,
+      "sha256": "b0d6ffa577d0d9987b51a1d1323d0ca2881a59f1b72abdff135cdd64c4460639",
+      "mode": "100644"
+    },
+    {
+      "path": "LICENSE",
+      "size": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "size": 1658,
+      "sha256": "a8e0600a86b4b47d0eda1ea938ee86ceba98958300cae3faae6ea7a893ea63c0",
+      "mode": "100644"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "size": 708,
+      "sha256": "b5ff5345a017a12a86fe3392d4cac4dc8d42092f160d2b8a0beece87f8d19c5e",
+      "mode": "100644"
+    },
+    {
+      "path": "cmake/CheebowWarnings.cmake",
+      "size": 655,
+      "sha256": "6e47048f5ee541265c961112e42cc5f2c564e2617338dcb49dd530ce3708858f",
+      "mode": "100644"
+    },
+    {
+      "path": "core/CMakeLists.txt",
+      "size": 1034,
+      "sha256": "b0baef5052513f4d2400927ca64635673003b6e8099cdcc85e3f1bd97cb6104a",
+      "mode": "100644"
+    },
+    {
+      "path": "core/include/cheebow/audio/FolderLock.h",
+      "size": 4097,
+      "sha256": "b4538b6b5c62439de8c71f6f0966af614f54d6ebd2e734b80bfb9bd148473a20",
+      "mode": "100644"
+    },
+    {
+      "path": "core/include/cheebow/audio/SafeFile.h",
+      "size": 13539,
+      "sha256": "8d820e2c59ec21d7eb2a425c9108da164995eae0343b0ecee48767d3c559adbe",
+      "mode": "100644"
+    },
+    {
+      "path": "core/src/SafeFile.cpp",
+      "size": 31786,
+      "sha256": "1811564ffcfb52cb7c345a2916bc2d052306ef8ef88efbdc9620636fb67ea8b2",
+      "mode": "100644"
+    },
+    {
+      "path": "testing/core/include/cheebow/testing/FileFaults.h",
+      "size": 2527,
+      "sha256": "3a026fea4ec04e744224626d90a40a303100f8c1787a331119b910f638af4de1",
+      "mode": "100644"
+    }
+  ]
+}

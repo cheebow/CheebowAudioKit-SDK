@@ -1,0 +1,19 @@
+# THIRD_PARTY_NOTICES
+
+CheebowAudioKit SDK is licensed under the GNU Affero General Public License v3.0 or later
+(`LICENSE`, SPDX: `AGPL-3.0-or-later`). Copyright (C) 2026 CHEEBOW.
+
+## Third-party code in this SDK
+
+None. The files in this SDK use only the C++ standard library and the operating system's POSIX
+interfaces.
+
+## Dependencies of products that use this SDK
+
+This SDK does not contain or download JUCE or any other library. A product that uses JUCE provides it
+itself, under JUCE's own license terms (AGPLv3 or a commercial JUCE license), and lists it in its own
+notices.
+
+## Trademarks
+
+VST is a registered trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc.

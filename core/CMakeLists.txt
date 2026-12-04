@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# CheebowAudioKit::core — the JUCE-independent product code (standard C++20 and POSIX). Namespace cheebow::audio.
+#   SafeFile / FolderLock  saving without damaging an existing file, FileStamp comparison, folder locks (POSIX)
+add_library(cheebow_core STATIC
+    src/SafeFile.cpp)
+add_library(CheebowAudioKit::core ALIAS cheebow_core)
+target_include_directories(cheebow_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_compile_features(cheebow_core PUBLIC cxx_std_20)
+set_target_properties(cheebow_core PROPERTIES POSITION_INDEPENDENT_CODE ON CXX_EXTENSIONS OFF)
+cheebow_target_warnings(cheebow_core)
+
+# The SafeFile source with its failure-injection hooks, for a product's own test programs only: compile it
+# together with CHEEBOW_AUDIO_FILE_FAULTS=1 and the include folder testing/core/include
+# (cheebow/testing/FileFaults.h). CheebowAudioKit::core never contains the hooks.
+set(CHEEBOW_CORE_SAFEFILE_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/SafeFile.cpp" CACHE INTERNAL "")
