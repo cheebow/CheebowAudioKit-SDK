@@ -15,6 +15,8 @@
 //                      cooperative は、それができないディスク (exFAT など) で、名前を空のファイルで確保してから移す。
 //                      この方式は、Kit の約束に従う書き手 (同じ一時ファイルの規則と FolderLock を使うもの) に対しては
 //                      置き換えないことを保証するが、約束に従わないプログラムに対しては、システムコール 1 回分の窓が残る。
+//                      その前提 (書き手がフォルダーのロックを持つ) を Kit が確かめる: 呼んだスレッドが対象を含むフォルダーの
+//                      FolderLock を持っていなければ、cooperative を求めても名前の確保はせず、unsupported を返す (K-3)。
 //   publishReplacing   確認済みの置換。利用者が置き換えに同意したときの FileStamp (agreed) と、今の対象が同じときだけ置き換える。
 //                      最後の照合 (対象を開いて flock を取った後) より前の変更・削除・差し替えは見つけて置き換えない。
 //                      最後の照合から rename までの間は、対象のファイル (その inode) の flock で、同じ inode に flock を取る
@@ -127,8 +129,15 @@ FileStamp readFile (const std::string& path, std::string& bytes);
 enum class NewFileGuarantee
 {
     atomic,     // 1 回の操作で「なければ作る」(renamex_np RENAME_EXCL、または link)。できないディスクでは unsupported
-    cooperative // atomic ができなければ、空のファイルで名前を確保して移す (上の説明の窓が残る)
+    cooperative // atomic ができなければ、空のファイルで名前を確保して移す (上の説明の窓が残る)。
+                // この方式は、呼んだスレッドが対象を含むフォルダー (親、またはその上) の FolderLock を持つときだけ使う。
+                // 持っていなければ atomic と同じく unsupported を返す (Kit が確かめる。thisThreadHoldsFolderLockOver。K-3)
 };
+
+// このスレッドが、path を含むフォルダー (path の親、またはその上のフォルダー) の FolderLock を持っているか。
+// フォルダーは装置番号と inode で比べる (シンボリックリンクや ".." を含む書き方でも同じフォルダーなら同じ)。
+// 別のスレッドが持っているロック、ほかのフォルダーのロックは数えない。cooperative の前提の確認に使う。
+bool thisThreadHoldsFolderLockOver (const std::string& path);
 
 struct WriterOptions
 {
@@ -148,6 +157,10 @@ public:
     // 続きに書く。失敗は覚えておき、finish() が報告する。
     bool write (const void* data, std::size_t numBytes);
     bool write (std::string_view bytes) { return write (bytes.data(), bytes.size()); }
+    // 次の write の位置を、一時ファイルの先頭から position バイトのところにする (前に書いた部分の書き直し。WAV の
+    // ヘッダーのように、長さが分かってから先頭を書く形式のため)。失敗は覚えておき、finish() が報告する (Stage::write)。
+    // 書いたバイト数の数え方 (注入口の failWriteAfterBytes) は、位置に関係なく、書いた量の合計。
+    bool seek (std::int64_t position);
     // fsync と close。それまでのどこかで失敗していれば失敗を返す。
     Result finish();
 

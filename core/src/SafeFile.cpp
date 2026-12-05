@@ -15,6 +15,8 @@
  #include <chrono>
  #include <cstdio>
  #include <cstring>
+ #include <climits>
+ #include <cstdlib>
  #include <fcntl.h>
  #include <mutex>
  #include <random>
@@ -416,6 +418,21 @@ bool SafeFileWriter::write (const void* data, std::size_t numBytes)
     return true;
 }
 
+bool SafeFileWriter::seek (std::int64_t position)
+{
+    if (failed || finished || handle < 0 || position < 0)
+    {
+        fail (Stage::write, failed || finished || handle < 0 ? EBADF : EINVAL);
+        return false;
+    }
+    if (::lseek (handle, static_cast<off_t> (position), SEEK_SET) != static_cast<off_t> (position))
+    {
+        fail (Stage::write, errno != 0 ? errno : EIO);
+        return false;
+    }
+    return true;
+}
+
 Result SafeFileWriter::finish()
 {
     if (! finished)
@@ -575,6 +592,12 @@ Result moveFileAsNew (const std::string& from, const std::string& to, NewFileGua
     if (guarantee == NewFileGuarantee::atomic)
         return make (Status::unsupported, Stage::publish, ENOTSUP,
                      "this disk cannot create a file in one step without the risk of replacing another; nothing was saved: " + to);
+    // 名前を確保する方式がほかの書き手を締め出せるのは、書き手が FolderLock を持つから。呼んだスレッドが、to を含むフォルダー
+    // (親、またはその上) の FolderLock を持っていなければ、この方式を使わない (atomic と同じく保存しない。K-3)
+    if (! thisThreadHoldsFolderLockOver (to))
+        return make (Status::unsupported, Stage::publish, ENOTSUP,
+                     "this disk cannot create a file in one step, and the reserved-name method needs this thread to hold the lock "
+                     "of a folder that contains the file; nothing was saved: " + to);
 
     // 名前を自分の空のファイルで確保し (使われていれば失敗する)、その上へ移す
     const int placeholder = ::open (to.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0644);
@@ -601,7 +624,13 @@ Result moveFileAsNew (const std::string& from, const std::string& to, NewFileGua
     if (! moved && ours) ::unlink (to.c_str()); // 確保した名前を返す (まだ自分の空のファイルのときだけ)
     ::close (placeholder);
     if (moved) return success();
-    if (! ours) return exists(); // 名前がほかのものになった
+    if (! ours)
+    {
+        // 名前がほかのものになった (差し替え、書き込み): targetExists。確保した名前が消されて、今は何もない: 書けなかった (ENOENT)
+        struct stat now;
+        if (::lstat (to.c_str(), &now) != 0 && errno == ENOENT) return cannot (ENOENT);
+        return exists();
+    }
     return cannot (moveError != 0 ? moveError : lockError);
 }
 
@@ -653,7 +682,8 @@ namespace
 struct HeldLock
 {
     const FolderLock* owner;
-    std::uint64_t device, inode;
+    std::uint64_t device, inode;             // 鍵ファイル
+    std::uint64_t folderDevice, folderInode; // ロックしたフォルダー (thisThreadHoldsFolderLockOver が使う)
     std::thread::id thread;
 };
 std::mutex& heldMutex() { static std::mutex m; return m; }
@@ -712,9 +742,37 @@ FolderLock::FolderLock (const std::string& folder, const std::string& lockFileNa
     }
     {
         const std::lock_guard<std::mutex> g (heldMutex());
-        heldLocks().push_back ({ this, device, inode, std::this_thread::get_id() });
+        heldLocks().push_back ({ this, device, inode, static_cast<std::uint64_t> (folderInfo.st_dev),
+                                 static_cast<std::uint64_t> (folderInfo.st_ino), std::this_thread::get_id() });
     }
     result = success();
+}
+
+bool thisThreadHoldsFolderLockOver (const std::string& path)
+{
+    // path のフォルダーを実際のパスにして (シンボリックリンクと ".." を解いて)、そこから根までをたどる
+    const auto slash = path.find_last_of ('/');
+    const std::string folder = slash == std::string::npos ? std::string (".") : slash == 0 ? std::string ("/") : path.substr (0, slash);
+    char resolved[PATH_MAX];
+    if (::realpath (folder.c_str(), resolved) == nullptr) return false;
+    std::string dir = resolved;
+    const auto me = std::this_thread::get_id();
+    const std::lock_guard<std::mutex> g (heldMutex());
+    bool holdsAny = false;
+    for (const auto& h : heldLocks()) holdsAny = holdsAny || h.thread == me;
+    if (! holdsAny) return false;
+    for (;;)
+    {
+        struct stat info;
+        if (::stat (dir.c_str(), &info) == 0)
+            for (const auto& h : heldLocks())
+                if (h.thread == me && h.folderDevice == static_cast<std::uint64_t> (info.st_dev)
+                    && h.folderInode == static_cast<std::uint64_t> (info.st_ino))
+                    return true;
+        if (dir == "/" || dir.empty()) return false;
+        const auto up = dir.find_last_of ('/');
+        dir = up == 0 || up == std::string::npos ? std::string ("/") : dir.substr (0, up);
+    }
 }
 
 FolderLock::~FolderLock()
@@ -745,12 +803,14 @@ SafeFileWriter::~SafeFileWriter() = default;
 void SafeFileWriter::fail (Stage, int) noexcept {}
 void SafeFileWriter::discardTemporary() noexcept {}
 bool SafeFileWriter::write (const void*, std::size_t) { return false; }
+bool SafeFileWriter::seek (std::int64_t) { return false; }
 Result SafeFileWriter::finish() { return notHere(); }
 Result SafeFileWriter::notReady() const { return notHere(); }
 Result SafeFileWriter::publishAsNew (NewFileGuarantee) { return notHere(); }
 Result SafeFileWriter::publishReplacing (const FileStamp&, int) { return notHere(); }
 Result SafeFileWriter::publishOver() { return notHere(); }
 Result moveFileAsNew (const std::string&, const std::string&, NewFileGuarantee) { return notHere(); }
+bool thisThreadHoldsFolderLockOver (const std::string&) { return false; }
 Result writeNewFile (const std::string&, std::string_view, NewFileGuarantee, const WriterOptions&) { return notHere(); }
 Result replaceFile (const std::string&, std::string_view, const FileStamp&, int, const WriterOptions&) { return notHere(); }
 Result writeOver (const std::string&, std::string_view, const WriterOptions&) { return notHere(); }
