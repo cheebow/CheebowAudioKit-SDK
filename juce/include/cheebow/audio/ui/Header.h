@@ -27,6 +27,8 @@ public:
         // 狭い幅 (1100 px 未満) では、製品名を出さずにロゴだけにする (FMLUME・SONOVEIL のヘッダー)。
         // false なら、プリセット名の幅が足りるかぎり製品名を出す。
         bool compactLogoOnly = false;
+        // ロゴと製品名の場所の幅 (px)。0 なら製品名の幅から決める。製品名を固定の幅に置く製品 (FMLUME) が使う (段階 6E-2)。
+        int logoAreaWidth = 0;
     };
     Header();
     explicit Header (Options options);
@@ -48,6 +50,9 @@ public:
 
     // ---- ロゴ ---- 未設定なら、タイルに製品名の頭文字を描く。
     std::function<void (juce::Graphics&, juce::Rectangle<float>, const Theme&)> drawLogo;
+    // ---- 製品名 ---- 設定すると、製品名 (と DEV の印) を製品が描く。area はロゴの右 (8 px 空けた残り) で、幅が 60 px を
+    // 超えるときだけ呼ぶ。未設定なら、テーマのグラデーションで製品名を描く (段階 6E-2)。
+    std::function<void (juce::Graphics&, juce::Rectangle<int> area, const Theme&, bool devBuild)> drawWordmark;
 
     // ---- 製品が足す部品 (例: SIMPLE / ADVANCED の切替) ---- 所有しない。nullptr で外す。
     // compactWidth: 狭い幅 (1100 px 未満) のときの幅。0 なら width と同じ。

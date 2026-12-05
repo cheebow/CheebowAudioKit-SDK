@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "name": "CheebowAudioKit-SDK",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "source": {
     "repository": "CheebowAudioKit (development repository, private)",
-    "commit": "0f08386d5405122d5eb3098c2708480b8bd337b2"
+    "commit": "6cd0388f918c1403f3fbbd5b8005baf79474947c"
   },
   "files": [
     {
       "path": "CMakeLists.txt",
       "size": 2345,
-      "sha256": "4bf1a3da16b4e8955078b70f307745d97ec03b7dfaba737b030dd42e805d2323",
+      "sha256": "faab1bd0cf52f583b3921b4cc71c7b729e2d338563fbd6a64b33a666d1b62bb5",
       "mode": "100644"
     },
     {
@@ -141,8 +141,8 @@
     },
     {
       "path": "juce/include/cheebow/audio/ui/Header.h",
-      "size": 5136,
-      "sha256": "30ac6b3db37f96aebac5929bc09ee644c1c4357e983a1197076a6bbc3a38d8f7",
+      "size": 5735,
+      "sha256": "89504ace8f4dfff2c59490da1bb4a56bdf7a012b757f671c3cecf4fdae1f884c",
       "mode": "100644"
     },
     {
@@ -159,14 +159,14 @@
     },
     {
       "path": "juce/include/cheebow/audio/ui/Theme.h",
-      "size": 8795,
-      "sha256": "300efe98f450118a978dea2412eb59a0a1a2cd33c5f27355f6dca29567ca6517",
+      "size": 9409,
+      "sha256": "10fe67e43ad4583e46bfec4552687ba43b94eea084e528d527099757a955f3fa",
       "mode": "100644"
     },
     {
       "path": "juce/include/cheebow/audio/ui/Widgets.h",
-      "size": 8685,
-      "sha256": "902d601009e02619d957f921adf645d600ac7038a7914fd9289a0cceeb10d4b8",
+      "size": 9289,
+      "sha256": "c9ad3c8f8a462bf5c091bd3f7caf9321d060368f0b003c0f0656a18d84c3f6fe",
       "mode": "100644"
     },
     {
@@ -183,8 +183,8 @@
     },
     {
       "path": "juce/src/ui/Header.cpp",
-      "size": 11239,
-      "sha256": "6efa762e8eb03b7dea41807c01f66714f87cde2621015d92b5aae33140a7fb11",
+      "size": 11626,
+      "sha256": "f239bba0534301db9d81cd3c86c67f1b9d6afa85874d6f6ef1246be91a1e9ce0",
       "mode": "100644"
     },
     {
@@ -201,14 +201,14 @@
     },
     {
       "path": "juce/src/ui/Theme.cpp",
-      "size": 18319,
-      "sha256": "840689b3651ac9f79cf996b8b250ce7227e86daa637ed2bb7d532d402b6fac59",
+      "size": 18492,
+      "sha256": "4d6a60e5fc8d5800daac02facbc25dc79a37cd3295284e083c6a1b47fe50a1ba",
       "mode": "100644"
     },
     {
       "path": "juce/src/ui/Widgets.cpp",
-      "size": 12788,
-      "sha256": "a8da55d1fb5f817bd8c8f04be64a478c8acee71ff71d4ad5edab26210dea0a63",
+      "size": 13277,
+      "sha256": "827271d2f7306af97653374a631c01f227d96b88c877e2ccd5acb23c76da6a37",
       "mode": "100644"
     },
     {

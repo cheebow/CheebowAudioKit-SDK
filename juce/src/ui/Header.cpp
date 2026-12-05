@@ -4,6 +4,7 @@
 // 出力とプリセットを省略可能に。ロゴは製品が描く (既定は頭文字)。
 // 段階 6D: プリセット名をアクセシブルなボタンに。メーターの目盛りと落ち方を MeterScale に。無効な OUT を薄く。字はテーマの書体。
 // 段階 6E-1: 狭い幅ではロゴだけ (compactLogoOnly)、狭い幅のときの製品の部品の幅 (SONOVEIL のヘッダーの配置)。
+// 段階 6E-2: ロゴと製品名の場所の固定の幅 (Options::logoAreaWidth)、製品名を製品が描く (drawWordmark)。FMLUME のヘッダーの配置。
 #include "cheebow/audio/ui/Header.h"
 
 #include <juce_audio_basics/juce_audio_basics.h>
@@ -137,7 +138,11 @@ void Header::paint (juce::Graphics& g)
         g.drawText (tok.productName.substring (0, 1).toUpperCase(), mark, juce::Justification::centred);
     }
     logo.removeFromLeft (8);
-    if (logo.getWidth() > 60)
+    if (logo.getWidth() > 60 && drawWordmark != nullptr)
+    {
+        drawWordmark (g, logo, tok, opts.devBuild);
+    }
+    else if (logo.getWidth() > 60)
     {
         const auto wordFont = tok.font (23.0f, true);
         const auto wordWidth = static_cast<float> (juce::GlyphArrangement::getStringWidthInt (wordFont, tok.productName));
@@ -203,7 +208,8 @@ void Header::resized()
     // 製品名を出すと、プリセット名の幅が minimumNameWidth を割る場合は、ロゴだけにする
     auto layout = [&] (bool wordmark) {
         auto r = getLocalBounds().reduced (12, 9);
-        logoArea = r.removeFromLeft (wordmark ? 36 + 8 + wordWidth + (opts.devBuild ? 48 : 8) : 38);
+        const int wordmarkWidth = opts.logoAreaWidth > 0 ? opts.logoAreaWidth : 36 + 8 + wordWidth + (opts.devBuild ? 48 : 8);
+        logoArea = r.removeFromLeft (wordmark ? wordmarkWidth : 38);
         r.removeFromLeft (compact ? 10 : 22);
 
         if (out != nullptr)

@@ -44,6 +44,12 @@ public:
 
     const Interaction& interaction() const;
 
+    // 数値の欄に入力された文字列を、そのまま (JUCE が前の空白と単位を取り除く前に) 解釈する (段階 6E-2)。
+    // std::nullopt を返すと、今の値のまま (値もジェスチャーも通知も変わらない)。設定しなければ juce::Slider の既定
+    // (valueFromTextFunction。bindParameterText が使う)。製品が自分の規則で、単位を含めた全体を検査するときに使う。
+    std::function<std::optional<double> (const juce::String& text)> parseTypedText;
+    double getValueFromText (const juce::String& text) override;
+
 private:
     bool swallowed = false; // この押下はメニューか既定値に使った (ドラッグにしない)
     juce::LookAndFeel* seenLookAndFeel = nullptr;

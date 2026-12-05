@@ -3,6 +3,7 @@
 // 変更: 操作を Interaction の設定に。色をテーマから読む。名前は Label でなく直接描く (テーマの差し替えに追従)。
 // SONOVEIL 固有の変調 (ModulationHost、ドロップ、リング) とレジストリへの依存は持ち込まない。
 // 段階 6D: 数値の解析を製品が渡せる (ValueParser)。字はテーマの書体。右クリックのメニューは部品のテーマで出す。
+// 段階 6E-2: 入力をそのまま解釈する ValueSlider::parseTypedText (FMLUME の規則: 単位を含めた全体を製品が検査する)。
 #include "cheebow/audio/ui/Widgets.h"
 #include "cheebow/audio/ui/Popups.h"
 
@@ -74,6 +75,14 @@ void ValueSlider::parentHierarchyChanged()
         seenLookAndFeel = current;
         lookAndFeelChanged();
     }
+}
+
+double ValueSlider::getValueFromText (const juce::String& text)
+{
+    if (parseTypedText == nullptr) return juce::Slider::getValueFromText (text);
+    const auto typed = parseTypedText (text);
+    if (! typed.has_value() || ! std::isfinite (*typed)) return getValue(); // 受け付けない入力: 今の値のまま
+    return *typed;
 }
 
 const Interaction& ValueSlider::interaction() const

@@ -2,6 +2,7 @@
 // 由来: SONOVEIL Source/UI/Common/Theme.cpp (元は FMLUME Source/UI/Common/Theme.cpp) (docs/REUSE_LOG.md)。
 // 変更: 色を固定の定数から Theme の値へ。テーマの差し替え。SONOVEIL 固有の変調リングとロゴは持ち込まない。
 // 段階 6D: グラデーションの始点、書体、角の丸み、メーターの色をトークンに。派生できる LookAndFeel。無効なピルスイッチの表示。
+// 段階 6E-2: アクセント以外の色のグラデーションの組 (Theme::gradientPairs。FMLUME の橙 → ピンク)。
 #include "cheebow/audio/ui/Theme.h"
 
 namespace cheebow::audio::ui
@@ -141,10 +142,10 @@ void LookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int w, int 
     const float angle = startAngle + pos * (endAngle - startAngle);
     const float alpha = s.isEnabled() ? 1.0f : tok.disabledAlpha;
     const juce::Colour fill = s.findColour (juce::Slider::rotarySliderFillColourId);
-    // テーマのアクセントなら、テーマのグラデーション。部品ごとに色を変えたものは、その色から明るい色へ
+    // テーマのアクセントなら、テーマのグラデーション。部品ごとに色を変えたものは、テーマの組 (gradientPairs) か、その色から明るい色へ
     const bool themed = fill == tok.accent;
     const juce::Colour fill1 = themed ? tok.accentGradientStart : fill;
-    const juce::Colour fill2 = themed ? tok.accentPartner : fill.brighter (0.3f);
+    const juce::Colour fill2 = themed ? tok.accentPartner : tok.gradientEndFor (fill);
 
     juce::Path track;
     track.addCentredArc (centre.x, centre.y, radius - thickness * 0.5f, radius - thickness * 0.5f, 0.0f, startAngle, endAngle, true);

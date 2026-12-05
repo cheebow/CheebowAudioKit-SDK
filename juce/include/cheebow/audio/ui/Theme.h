@@ -10,6 +10,8 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
+#include <vector>
+
 namespace cheebow::audio::ui
 {
 struct Theme
@@ -33,6 +35,20 @@ struct Theme
     juce::Colour onAccent { 0xff0d0e17 };      // アクセントで塗った上の文字 (選択中のボタンなど)
     juce::Colour devTag { 0xffff6a3c };        // 開発版の印
     juce::Colour switchOff { 0xff5a5e78 };     // オフのスイッチのつまみ
+
+    // アクセント以外の色をノブに付けたときのグラデーションの組 (段階 6E-2)。弧は from から to へ。
+    // ここにない色は、その色から明るい色へ (6D と同じ)。例: FMLUME の 2 番目の強調色 (橙 → ピンク)
+    struct GradientPair
+    {
+        juce::Colour from, to;
+    };
+    std::vector<GradientPair> gradientPairs;
+    juce::Colour gradientEndFor (juce::Colour start) const
+    {
+        for (const auto& pair : gradientPairs)
+            if (pair.from == start) return pair.to;
+        return start.brighter (0.3f);
+    }
 
     // ---- 状態 ----
     float disabledAlpha = 0.35f;               // 無効な部品の濃さ
