@@ -7,12 +7,18 @@ products are built from. It is here so that anyone can build those products from
 - This repository is **generated**. CheebowAudioKit is developed in a separate repository; each commit
   here is an export of one commit of it, recorded in `SDK-MANIFEST.json` (`source.commit`), together
   with the SHA-256 of every file. Changes are not made or accepted here.
-- It contains only what published products need. At present that is the JUCE-independent Core:
+- It contains only what published products need:
+- The JUCE-independent Core (`CheebowAudioKit::core`):
   safe file saving (`SafeFileWriter`, `FileStamp`) and folder locks (`FolderLock`), POSIX (macOS),
   and the check for JSON numbers that JUCE's JSON parser cannot read without overflowing
   (`jsonHasUnsafeNumber`, `cheebow/audio/JsonSafety.h`; call it before `juce::JSON::parse`), parameter
   descriptors with the value mapping of `juce::NormalisableRange` (`cheebow/audio/ParameterDescriptor.h`)
-  and the validation of a saved state's parameter values against them (`cheebow/audio/StateValidation.h`).
+  and the validation of a saved state's parameter values against them (`cheebow/audio/StateValidation.h`),
+  and parameter values to and from text (`cheebow/audio/ValueText.h`, `NumberText.h`).
+- The common UI of the series, `CheebowAudioKit::juce_ui` (`juce/`, namespace `cheebow::audio::ui`): theme and
+  LookAndFeel, knobs and sliders bound to parameters, the header, keyboard-focus control (keys belong to the
+  host), menus and dialogs that close with their editor, meters, the segmented switch, performance wheels and
+  the status line. It needs JUCE, which the product provides (see below); the SDK never downloads JUCE.
 
 ## Use
 
@@ -27,6 +33,18 @@ FetchContent_Declare(CheebowAudioKit
 FetchContent_MakeAvailable(CheebowAudioKit)
 target_link_libraries(MyTarget PRIVATE CheebowAudioKit::core)
 ```
+
+For the common UI, add JUCE first (the product's own pinned JUCE) and switch the UI on before the SDK:
+
+```cmake
+FetchContent_MakeAvailable(JUCE)
+set(CHEEBOW_KIT_WITH_JUCE ON CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(CheebowAudioKit)
+target_link_libraries(MyPlugin PRIVATE CheebowAudioKit::juce_ui)
+```
+
+`CheebowAudioKit::juce_ui` is an INTERFACE library: its sources compile inside the product's targets with the
+product's JUCE settings. Without JUCE, `CHEEBOW_KIT_WITH_JUCE=ON` stops the configuration with an error.
 
 Requirements: CMake 3.25 or later, a C++20 compiler, macOS 12 or later.
 

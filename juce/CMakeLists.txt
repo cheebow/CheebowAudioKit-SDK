@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# CheebowAudioKit::juce_ui — the common UI of CHEEBOW plug-ins (namespace cheebow::audio::ui): theme and LookAndFeel,
+# knobs and sliders bound to parameters, the header, keyboard-focus control (keys belong to the host), menus and dialogs
+# that close with their editor, meters, the segmented switch, performance wheels and the status line.
+#
+# An INTERFACE library: its sources compile inside the product's own targets, with the product's JUCE, settings and
+# definitions (as JUCE's modules do). The SDK never downloads JUCE: the product adds JUCE first (juce::juce_gui_basics and
+# juce::juce_audio_processors must exist).
+add_library(cheebow_juce_ui INTERFACE)
+add_library(CheebowAudioKit::juce_ui ALIAS cheebow_juce_ui)
+target_sources(cheebow_juce_ui INTERFACE
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/ui/Theme.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/ui/Widgets.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/ui/Header.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/ui/Focus.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/ui/Popups.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/ui/Meter.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/ui/Controls.cpp")
+target_include_directories(cheebow_juce_ui INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_link_libraries(cheebow_juce_ui INTERFACE cheebow_core juce::juce_gui_basics juce::juce_audio_processors)

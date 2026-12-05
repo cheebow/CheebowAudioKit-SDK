@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "name": "CheebowAudioKit-SDK",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "source": {
     "repository": "CheebowAudioKit (development repository, private)",
-    "commit": "02fd22a7f6bf71ba9ac7707e8eaaf54a589bf364"
+    "commit": "0f08386d5405122d5eb3098c2708480b8bd337b2"
   },
   "files": [
     {
       "path": "CMakeLists.txt",
-      "size": 1520,
-      "sha256": "234cd6a7b17730d51f9ba99b906e4da39dc192b2620e277a5cd542946f3355a9",
+      "size": 2345,
+      "sha256": "4bf1a3da16b4e8955078b70f307745d97ec03b7dfaba737b030dd42e805d2323",
       "mode": "100644"
     },
     {
@@ -21,14 +21,14 @@
     },
     {
       "path": "README.md",
-      "size": 2063,
-      "sha256": "668c68e35a5c224df8f8955a9d8cc563ad37ae71c3774578cac553398e94ca0d",
+      "size": 3119,
+      "sha256": "c3d6a99d786c6b7f423ad73a2ac7a42fa3f2a5f3e2dc78b1de9ee0ee1d9cc504",
       "mode": "100644"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "size": 708,
-      "sha256": "b5ff5345a017a12a86fe3392d4cac4dc8d42092f160d2b8a0beece87f8d19c5e",
+      "size": 863,
+      "sha256": "dc622872c928eb2b8d9584d2568197f2907a1ec2f7fc0019851e9ca78f830b79",
       "mode": "100644"
     },
     {
@@ -39,8 +39,8 @@
     },
     {
       "path": "core/CMakeLists.txt",
-      "size": 1459,
-      "sha256": "f914e95c29370eea38474e5846d1a63786eaa9f2e08b86293eb9254e1271b57e",
+      "size": 1625,
+      "sha256": "1635583a8b59d00b5a35efc2a9210ce73f60ef2f6f100e90d31b484328685b39",
       "mode": "100644"
     },
     {
@@ -53,6 +53,12 @@
       "path": "core/include/cheebow/audio/JsonSafety.h",
       "size": 3712,
       "sha256": "07dcce9e6ddfcc128c2ec9e323e4034559d3312aa2cc6cd8ef740f399a300df4",
+      "mode": "100644"
+    },
+    {
+      "path": "core/include/cheebow/audio/NumberText.h",
+      "size": 1642,
+      "sha256": "ddca5c5e4d006ad578b183a67376c684dfca3ff424c290c4ccc37bf7062a87bc",
       "mode": "100644"
     },
     {
@@ -74,9 +80,21 @@
       "mode": "100644"
     },
     {
+      "path": "core/include/cheebow/audio/ValueText.h",
+      "size": 1524,
+      "sha256": "4ffca7602fafa1d90ae9460926add9f7adcf9efa3a0496c3577bd7b664609812",
+      "mode": "100644"
+    },
+    {
       "path": "core/src/JsonSafety.cpp",
       "size": 2795,
       "sha256": "ede2976476641e981f26643bde50e1b4984417fad172e89ab799a95cccf254df",
+      "mode": "100644"
+    },
+    {
+      "path": "core/src/NumberText.cpp",
+      "size": 4360,
+      "sha256": "4d126906047aae88e929ea71baebf10784a49915631004d938eb9c3c715f946a",
       "mode": "100644"
     },
     {
@@ -95,6 +113,102 @@
       "path": "core/src/StateValidation.cpp",
       "size": 2635,
       "sha256": "4ff1b8181a494f94a1ba8e171afbb033f0eb66f7b785cc57e393b2c3ce279891",
+      "mode": "100644"
+    },
+    {
+      "path": "core/src/ValueText.cpp",
+      "size": 2551,
+      "sha256": "7565c207bac635c5ef4ca6b7def522e229e480ae0eb1995ee901ad5312927bb2",
+      "mode": "100644"
+    },
+    {
+      "path": "juce/CMakeLists.txt",
+      "size": 1381,
+      "sha256": "090856624c900f0a974ad0b78e5b542730b64d18fd932817c57fa0c492e62646",
+      "mode": "100644"
+    },
+    {
+      "path": "juce/include/cheebow/audio/ui/Controls.h",
+      "size": 5786,
+      "sha256": "a028bb23ef721241e9614de841c3cffebb11a6936cd1bd2fbc270da9ee925454",
+      "mode": "100644"
+    },
+    {
+      "path": "juce/include/cheebow/audio/ui/Focus.h",
+      "size": 3703,
+      "sha256": "3793307179ce4a45c8a25699ae971ea96b4b52ca872a1d48deabea6ed824442d",
+      "mode": "100644"
+    },
+    {
+      "path": "juce/include/cheebow/audio/ui/Header.h",
+      "size": 5136,
+      "sha256": "30ac6b3db37f96aebac5929bc09ee644c1c4357e983a1197076a6bbc3a38d8f7",
+      "mode": "100644"
+    },
+    {
+      "path": "juce/include/cheebow/audio/ui/Meter.h",
+      "size": 3066,
+      "sha256": "e0fb84923434b58832cd5f8fa4c45c044e61fdc2c6eabb0f32011422ab6aa042",
+      "mode": "100644"
+    },
+    {
+      "path": "juce/include/cheebow/audio/ui/Popups.h",
+      "size": 5250,
+      "sha256": "9bcde3e9902d4aefd2d11adab78038cc2040db4e35dbe090ac8ebefd78d9a3f6",
+      "mode": "100644"
+    },
+    {
+      "path": "juce/include/cheebow/audio/ui/Theme.h",
+      "size": 8795,
+      "sha256": "300efe98f450118a978dea2412eb59a0a1a2cd33c5f27355f6dca29567ca6517",
+      "mode": "100644"
+    },
+    {
+      "path": "juce/include/cheebow/audio/ui/Widgets.h",
+      "size": 8685,
+      "sha256": "902d601009e02619d957f921adf645d600ac7038a7914fd9289a0cceeb10d4b8",
+      "mode": "100644"
+    },
+    {
+      "path": "juce/src/ui/Controls.cpp",
+      "size": 9084,
+      "sha256": "33e62ffdc5e35c1a29cba4bdb45b4867835746812157aabf63be598bfdb6e00b",
+      "mode": "100644"
+    },
+    {
+      "path": "juce/src/ui/Focus.cpp",
+      "size": 4529,
+      "sha256": "2a3e52bf228ba57d0179cda6fccbe0cc912f07ef894e15edca0f8f85d4187c8c",
+      "mode": "100644"
+    },
+    {
+      "path": "juce/src/ui/Header.cpp",
+      "size": 11239,
+      "sha256": "6efa762e8eb03b7dea41807c01f66714f87cde2621015d92b5aae33140a7fb11",
+      "mode": "100644"
+    },
+    {
+      "path": "juce/src/ui/Meter.cpp",
+      "size": 3289,
+      "sha256": "1aff85243bebe5220e73b010a46bcbbfd7d9ee287f288249629cbf83c4b8b467",
+      "mode": "100644"
+    },
+    {
+      "path": "juce/src/ui/Popups.cpp",
+      "size": 4775,
+      "sha256": "f40b07179ebfddeb563e2080002e2fba317a9e5c397bea6567b7651de3288094",
+      "mode": "100644"
+    },
+    {
+      "path": "juce/src/ui/Theme.cpp",
+      "size": 18319,
+      "sha256": "840689b3651ac9f79cf996b8b250ce7227e86daa637ed2bb7d532d402b6fac59",
+      "mode": "100644"
+    },
+    {
+      "path": "juce/src/ui/Widgets.cpp",
+      "size": 12788,
+      "sha256": "a8da55d1fb5f817bd8c8f04be64a478c8acee71ff71d4ad5edab26210dea0a63",
       "mode": "100644"
     },
     {
