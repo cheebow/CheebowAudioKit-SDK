@@ -4,6 +4,8 @@
 // SONOVEIL 固有の変調 (ModulationHost、ドロップ、リング) とレジストリへの依存は持ち込まない。
 // 段階 6D: 数値の解析を製品が渡せる (ValueParser)。字はテーマの書体。右クリックのメニューは部品のテーマで出す。
 // 段階 6E-2: 入力をそのまま解釈する ValueSlider::parseTypedText (FMLUME の規則: 単位を含めた全体を製品が検査する)。
+// 段階 6E-3: メニューを出さないときの右クリックを、ふつうのクリックとして渡せる (Interaction::rightClickDrags。POLYBRISK)。
+// 無効なスライダーでは、ダブルクリック・Alt クリック・右クリックのメニューも何もしない (juce::Slider と同じ。以前は既定値へ戻した)。
 #include "cheebow/audio/ui/Widgets.h"
 #include "cheebow/audio/ui/Popups.h"
 
@@ -94,7 +96,13 @@ void ValueSlider::mouseDown (const juce::MouseEvent& e)
 {
     const auto& rules = interaction();
     swallowed = false;
-    if (e.mods.isPopupMenu())
+    // 無効なスライダーは何もしない (メニューも既定値もなし。juce::Slider も、無効なら押下を無視する。段階 6E-3)
+    if (! isEnabled())
+    {
+        juce::Slider::mouseDown (e);
+        return;
+    }
+    if (e.mods.isPopupMenu() && (rules.contextMenu || ! rules.rightClickDrags))
     {
         swallowed = true;
         if (! rules.contextMenu) return;
@@ -130,6 +138,7 @@ void ValueSlider::mouseUp (const juce::MouseEvent& e)
 
 void ValueSlider::mouseDoubleClick (const juce::MouseEvent&)
 {
+    if (! isEnabled()) return; // juce::Slider と同じく、無効なら何もしない (段階 6E-3)
     if (onDoubleClick)
     {
         onDoubleClick();

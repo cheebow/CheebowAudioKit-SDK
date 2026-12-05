@@ -2,6 +2,7 @@
 // 由来: SegmentedControl は FMLUME・SONOVEIL・POLYBRISK の SIMPLE / ADVANCED (2 つの TextButton、ラジオグループ、
 // setConnectedEdges) と FXtend のページの切替。PerformanceWheel は SONOVEIL Source/UI/Common/Widgets.cpp (元は FMLUME /
 // POLYBRISK)。StatusLine は FMLUME・SONOVEIL の状態の行 (ctx.say) と FXtend の messageLabel (docs/REUSE_LOG.md)。
+// 段階 6E-3: PerformanceWheel の色を製品が決められる (setAccentColour。POLYBRISK のモジュレーションは cyan)。
 #include "cheebow/audio/ui/Controls.h"
 
 namespace cheebow::audio::ui
@@ -123,6 +124,12 @@ void PerformanceWheel::setValue (float v, bool notify)
     if (notify && onChange) onChange (value);
 }
 
+void PerformanceWheel::setAccentColour (juce::Colour colour)
+{
+    accentColour = colour;
+    repaint();
+}
+
 void PerformanceWheel::setDisplayValue (float v)
 {
     if (! dragging) setValue (v, false);
@@ -133,7 +140,7 @@ void PerformanceWheel::paint (juce::Graphics& g)
     const auto& tok = themeOf (*this);
     const auto area = track();
     const bool bend = kind == Kind::pitchBend;
-    const auto colour = bend ? tok.accent : tok.accentPartner;
+    const auto colour = accentColour.value_or (bend ? tok.accent : tok.accentPartner);
 
     g.setColour (tok.background.darker (0.4f));
     g.fillRoundedRectangle (area, 5.0f);

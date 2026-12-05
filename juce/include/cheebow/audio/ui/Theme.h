@@ -98,6 +98,9 @@ struct Interaction
     DoubleClick doubleClick = DoubleClick::typeValue;
     bool altClickResets = true;  // Alt (Option) + クリックで既定値
     bool contextMenu = true;     // 右クリックのメニュー (既定値に戻す / 数値を入力)
+    // contextMenu が false のとき、右クリック (Mac の Control + クリックも) を、ふつうのクリックとして juce::Slider に渡す
+    // (つまみを押してドラッグできる。JUCE のスライダーの既定の動作)。false なら何もしない。POLYBRISK が使う (段階 6E-3)。
+    bool rightClickDrags = false;
 };
 
 // システムの書体の字 (テーマの書体を使わない場所。部品の中では themeOf (c).font を使う)。

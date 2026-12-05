@@ -9,6 +9,8 @@
 
 #include "cheebow/audio/ui/Theme.h"
 
+#include <optional>
+
 namespace cheebow::audio::ui
 {
 // 1 つだけを選ぶボタンの列。ボタンは隣とつながった形 (外側の角だけ丸い)。
@@ -56,6 +58,9 @@ public:
     // 外から来た値 (MIDI 入力など) を表示する。onChange は呼ばない。ドラッグ中は無視する。
     void setDisplayValue (float value);
     float getValue() const noexcept { return value; }
+    // 塗りとつまみの線の色。設定しなければ、ピッチベンドは theme.accent、モジュレーションは theme.accentPartner。
+    // POLYBRISK はモジュレーションを cyan で描く (段階 6E-3)。
+    void setAccentColour (juce::Colour colour);
     std::function<void (float)> onChange;
     static constexpr int labelHeight = 14;
 
@@ -66,6 +71,7 @@ private:
     juce::String label;
     float value = 0.0f, valueAtDown = 0.0f;
     bool dragging = false;
+    std::optional<juce::Colour> accentColour;
 };
 
 // 知らせの 1 行。show で出し、時間が来たら idle の文に戻す。誤りは赤 (theme.bad)、ふつうは textSecondary、
