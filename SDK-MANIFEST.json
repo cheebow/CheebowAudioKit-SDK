@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "name": "CheebowAudioKit-SDK",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "source": {
     "repository": "CheebowAudioKit (development repository, private)",
-    "commit": "f9443ec5127384fc77b83cadac455106b2425df9"
+    "commit": "2217e0a90a480fd74cb9d172bab0c5a123b23a9c"
   },
   "files": [
     {
       "path": "CMakeLists.txt",
-      "size": 2345,
-      "sha256": "a6c1f8bb4c865fb93b2dc4d43f52de6272ee5be20b70754e13dda77c6b519cf5",
+      "size": 2433,
+      "sha256": "d45e51a49864bc820e3d2d8b2cf9ed5ba11b5b204af99c7114757f1318964ab9",
       "mode": "100644"
     },
     {
@@ -21,8 +21,8 @@
     },
     {
       "path": "README.md",
-      "size": 3352,
-      "sha256": "629a69f5d6015c47e4b246b11c946578e813b207c8b99ab6a54b2c09910cb04b",
+      "size": 3913,
+      "sha256": "2463350f55cf967cb052682a91a1982a80395d5277b070a07441753d0f4e1e86",
       "mode": "100644"
     },
     {
@@ -135,8 +135,14 @@
     },
     {
       "path": "juce/CMakeLists.txt",
-      "size": 1381,
-      "sha256": "090856624c900f0a974ad0b78e5b542730b64d18fd932817c57fa0c492e62646",
+      "size": 1913,
+      "sha256": "8b1656d3104feec480b9ff93c0d6b5399e8c5662194e1e48e6b8a259b1a2fc79",
+      "mode": "100644"
+    },
+    {
+      "path": "juce/include/cheebow/audio/plugin/CheckedParameter.h",
+      "size": 3773,
+      "sha256": "ea8989eb0d64c9462cf86c22bd3525a880399751c6e86626532f07ea4b19353a",
       "mode": "100644"
     },
     {

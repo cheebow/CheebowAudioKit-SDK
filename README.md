@@ -21,6 +21,11 @@ products are built from. It is here so that anyone can build those products from
   LookAndFeel, knobs and sliders bound to parameters, the header, keyboard-focus control (keys belong to the
   host), menus and dialogs that close with their editor, meters, the segmented switch, performance wheels and
   the status line. It needs JUCE, which the product provides (see below); the SDK never downloads JUCE.
+- Host parameters that keep their value when text is not a value, `CheebowAudioKit::juce_parameters`
+  (`cheebow/audio/plugin/CheckedParameter.h`, header only, namespace `cheebow::audio::plugin`):
+  `CheckedFloatParameter` and `CheckedIntParameter` are `juce::AudioParameterFloat` / `...Int` whose
+  `getValueForText` returns the current value for text the product's own rule does not accept (JUCE reads
+  "loud" as 0). The product passes the rule (parsing, units, rounding, range). It needs JUCE as the common UI does.
 
 ## Use
 
@@ -45,8 +50,8 @@ FetchContent_MakeAvailable(CheebowAudioKit)
 target_link_libraries(MyPlugin PRIVATE CheebowAudioKit::juce_ui)
 ```
 
-`CheebowAudioKit::juce_ui` is an INTERFACE library: its sources compile inside the product's targets with the
-product's JUCE settings. Without JUCE, `CHEEBOW_KIT_WITH_JUCE=ON` stops the configuration with an error.
+`CheebowAudioKit::juce_ui` and `CheebowAudioKit::juce_parameters` are INTERFACE libraries: their sources compile
+inside the product's targets with the product's JUCE settings. Without JUCE, `CHEEBOW_KIT_WITH_JUCE=ON` stops the configuration with an error.
 
 Requirements: CMake 3.25 or later, a C++20 compiler, macOS 12 or later.
 

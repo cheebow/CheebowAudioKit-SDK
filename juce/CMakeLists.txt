@@ -18,3 +18,10 @@ target_sources(cheebow_juce_ui INTERFACE
     "${CMAKE_CURRENT_SOURCE_DIR}/src/ui/Controls.cpp")
 target_include_directories(cheebow_juce_ui INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(cheebow_juce_ui INTERFACE cheebow_core juce::juce_gui_basics juce::juce_audio_processors)
+
+# CheebowAudioKit::juce_parameters — host parameters that keep their value when the text is not a value
+# (cheebow/audio/plugin/CheckedParameter.h, header only). The product passes its own text -> value rules. SDK 0.9.0.
+add_library(cheebow_juce_parameters INTERFACE)
+add_library(CheebowAudioKit::juce_parameters ALIAS cheebow_juce_parameters)
+target_include_directories(cheebow_juce_parameters INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_link_libraries(cheebow_juce_parameters INTERFACE juce::juce_audio_processors)

@@ -11,7 +11,7 @@
 #   FetchContent_MakeAvailable(CheebowAudioKit)
 #   target_link_libraries(<your target> PRIVATE CheebowAudioKit::core)
 #
-# The common UI (CheebowAudioKit::juce_ui) needs JUCE, which the product provides: add JUCE first, then
+# The common UI (CheebowAudioKit::juce_ui) and the checked host parameters (CheebowAudioKit::juce_parameters) need JUCE, which the product provides: add JUCE first, then
 #   set(CHEEBOW_KIT_WITH_JUCE ON CACHE BOOL "" FORCE)
 # before FetchContent_MakeAvailable(CheebowAudioKit). The SDK never downloads JUCE.
 cmake_minimum_required(VERSION 3.25)
@@ -20,7 +20,7 @@ if(NOT DEFINED CMAKE_OSX_DEPLOYMENT_TARGET)
     set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum macOS version")
 endif()
 
-project(CheebowAudioKitSDK VERSION 0.8.0 LANGUAGES C CXX)
+project(CheebowAudioKitSDK VERSION 0.9.0 LANGUAGES C CXX)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 set(CHEEBOW_KIT_ROOT "${CMAKE_CURRENT_SOURCE_DIR}" CACHE INTERNAL "CheebowAudioKit source root")
@@ -34,7 +34,7 @@ endif()
 
 include(CheebowWarnings)
 
-option(CHEEBOW_KIT_WITH_JUCE "Provide CheebowAudioKit::juce_ui (needs the product's JUCE)" OFF)
+option(CHEEBOW_KIT_WITH_JUCE "Provide CheebowAudioKit::juce_ui and ::juce_parameters (needs the product's JUCE)" OFF)
 
 # The JUCE-independent Core.
 add_subdirectory(core)
