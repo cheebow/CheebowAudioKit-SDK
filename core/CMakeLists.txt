@@ -5,13 +5,15 @@
 #   ParameterDescriptor    parameter descriptors: normalised <-> physical values, steps, ranges (as juce::NormalisableRange)
 #   StateValidation        accepting a saved state's (id, value) entries against a descriptor table
 #   NumberText / ValueText numbers in text without the locale; parameter values to and from text (used by the common UI)
+#   StrictNumberText       the strict number parsing of the existing products (no spaces, no underflow, no long exponents)
 add_library(cheebow_core STATIC
     src/SafeFile.cpp
     src/JsonSafety.cpp
     src/ParameterDescriptor.cpp
     src/StateValidation.cpp
     src/NumberText.cpp
-    src/ValueText.cpp)
+    src/ValueText.cpp
+    src/StrictNumberText.cpp)
 add_library(CheebowAudioKit::core ALIAS cheebow_core)
 target_include_directories(cheebow_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_compile_features(cheebow_core PUBLIC cxx_std_20)

@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "name": "CheebowAudioKit-SDK",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "source": {
     "repository": "CheebowAudioKit (development repository, private)",
-    "commit": "9e0c2554ba950752de0266da98ef36dc1ab46ff1"
+    "commit": "f9443ec5127384fc77b83cadac455106b2425df9"
   },
   "files": [
     {
       "path": "CMakeLists.txt",
       "size": 2345,
-      "sha256": "4276d00b960aeaebcc294e21056257251001470be55526112fc93cf4d66a58bb",
+      "sha256": "a6c1f8bb4c865fb93b2dc4d43f52de6272ee5be20b70754e13dda77c6b519cf5",
       "mode": "100644"
     },
     {
@@ -21,8 +21,8 @@
     },
     {
       "path": "README.md",
-      "size": 3119,
-      "sha256": "c3d6a99d786c6b7f423ad73a2ac7a42fa3f2a5f3e2dc78b1de9ee0ee1d9cc504",
+      "size": 3352,
+      "sha256": "629a69f5d6015c47e4b246b11c946578e813b207c8b99ab6a54b2c09910cb04b",
       "mode": "100644"
     },
     {
@@ -39,8 +39,8 @@
     },
     {
       "path": "core/CMakeLists.txt",
-      "size": 1625,
-      "sha256": "1635583a8b59d00b5a35efc2a9210ce73f60ef2f6f100e90d31b484328685b39",
+      "size": 1777,
+      "sha256": "7252472d4e9619ba775d5e411bd2e4d6dff166dfd1e4f303954ce9110c323022",
       "mode": "100644"
     },
     {
@@ -80,6 +80,12 @@
       "mode": "100644"
     },
     {
+      "path": "core/include/cheebow/audio/StrictNumberText.h",
+      "size": 4945,
+      "sha256": "bd2b2b3400ce4f385cad940a69babf593748028524954801e72b5e5eed3c43cb",
+      "mode": "100644"
+    },
+    {
       "path": "core/include/cheebow/audio/ValueText.h",
       "size": 1524,
       "sha256": "4ffca7602fafa1d90ae9460926add9f7adcf9efa3a0496c3577bd7b664609812",
@@ -113,6 +119,12 @@
       "path": "core/src/StateValidation.cpp",
       "size": 2635,
       "sha256": "4ff1b8181a494f94a1ba8e171afbb033f0eb66f7b785cc57e393b2c3ce279891",
+      "mode": "100644"
+    },
+    {
+      "path": "core/src/StrictNumberText.cpp",
+      "size": 5727,
+      "sha256": "d8c23e1b70b90caa21640fd7817b6221e6209d7e5be90d06b16a8eccead4b42c",
       "mode": "100644"
     },
     {

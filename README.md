@@ -14,7 +14,9 @@ products are built from. It is here so that anyone can build those products from
   (`jsonHasUnsafeNumber`, `cheebow/audio/JsonSafety.h`; call it before `juce::JSON::parse`), parameter
   descriptors with the value mapping of `juce::NormalisableRange` (`cheebow/audio/ParameterDescriptor.h`)
   and the validation of a saved state's parameter values against them (`cheebow/audio/StateValidation.h`),
-  and parameter values to and from text (`cheebow/audio/ValueText.h`, `NumberText.h`).
+  parameter values to and from text (`cheebow/audio/ValueText.h`, `NumberText.h`), and the strict number
+  parsing of the products (`cheebow/audio/StrictNumberText.h`, namespace `cheebow::audio::strict`: the whole text
+  must be one decimal number; no spaces, underflow, infinities or exponents of five digits or more).
 - The common UI of the series, `CheebowAudioKit::juce_ui` (`juce/`, namespace `cheebow::audio::ui`): theme and
   LookAndFeel, knobs and sliders bound to parameters, the header, keyboard-focus control (keys belong to the
   host), menus and dialogs that close with their editor, meters, the segmented switch, performance wheels and
