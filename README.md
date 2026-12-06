@@ -26,6 +26,12 @@ products are built from. It is here so that anyone can build those products from
   `CheckedFloatParameter` and `CheckedIntParameter` are `juce::AudioParameterFloat` / `...Int` whose
   `getValueForText` returns the current value for text the product's own rule does not accept (JUCE reads
   "loud" as 0). The product passes the rule (parsing, units, rounding, range). It needs JUCE as the common UI does.
+- The version of a preset in a shared folder, and the rules that decide by it, `CheebowAudioKit::juce_preset_rules`
+  (`cheebow/audio/plugin/PresetRevision.h`, header only, namespace `cheebow::audio::presets`): the revision of a
+  preset file (the SHA-256 of its bytes and its file name), `decideReplace` (a preset is replaced only in the
+  version the caller knows; after the user was asked, another version is refused) and `compareWithSeen` (rename
+  and delete only the version the user was looking at). The product keeps its file format, folder, list and
+  messages, and does the work under `FolderLock` with `SafeFile`. It needs JUCE (`juce_core`, `juce_cryptography`).
 
 ## Use
 

@@ -25,3 +25,11 @@ add_library(cheebow_juce_parameters INTERFACE)
 add_library(CheebowAudioKit::juce_parameters ALIAS cheebow_juce_parameters)
 target_include_directories(cheebow_juce_parameters INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(cheebow_juce_parameters INTERFACE juce::juce_audio_processors)
+
+# CheebowAudioKit::juce_preset_rules — the version ("revision") of a preset in a shared folder, and the rules that
+# decide by it: what may be replaced, renamed or deleted (cheebow/audio/plugin/PresetRevision.h, header only).
+# The file format, the folder, the list and the messages are the product's. SDK 0.10.0.
+add_library(cheebow_juce_preset_rules INTERFACE)
+add_library(CheebowAudioKit::juce_preset_rules ALIAS cheebow_juce_preset_rules)
+target_include_directories(cheebow_juce_preset_rules INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_link_libraries(cheebow_juce_preset_rules INTERFACE juce::juce_core juce::juce_cryptography)
